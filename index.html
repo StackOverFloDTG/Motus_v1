@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motus</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="div_debut">
+        <h1 id="titre_lancement">Bienvenue dans Motus !</h1>
+        Pseudo:<input type="text" id="pseudo" placeholder="Goku">
+        <button id="start_game">Lancez le jeu</button>
+     
+    </div>
+    <div id="jeu_container" style="display: none;">
+        <div id="grille"> </div>
+        <div id="divscore">
+            <p id="message_jeu"></p>
+            <p id="score"> </p>
+            </div>
+
+
+        </div>
+    <div id="game_over" style="display: none">
+        <h1 id="game_over_title"> Game over </h1>
+        <p id="score_gameover"></p>
+        <button id="restart">Rejouer</button>
+    </div>
+       
+    
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* ==========================================
+   STYLE POUR LA GRILLE DE JEU (MOTUS)
+   ========================================== */
+
+/* Le conteneur de la grille : aligne les cases sur 5 colonnes */
+#grille {
+    display: grid;
+    grid-template-columns: repeat(5, 50px); /* 5 colonnes de 50px chacune */
+    gap: 8px;                               /* Espace entre les cases */
+    margin: 20px auto;                      /* Centre la grille et ajoute de l'espace en haut/bas */
+    width: fit-content;                     /* S'adapte pile à la taille des 5 colonnes */
+}
+
+/* Le style de chaque case individuelle */
+.case {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #333333;              /* Bordure sombre bien visible */
+    background-color: #ffffff;              /* Fond blanc pour le départ */
+    color: #000000;                         /* Couleur du texte (lettres) */
+    display: flex;
+    justify-content: center;                /* Centre la lettre horizontalement */
+    align-items: center;                    /* Centre la lettre verticalement */
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;              /* Force l'affichage en majuscules */
+    border-radius: 4px;                     /* Arrondit légèrement les angles */
+    box-sizing: border-box;                 /* Évite que la bordure agrandisse la case */
+}
+/* Le conteneur Game Over */
+#game_over {
+    text-align: center;
+    padding: 40px;
+    background: rgba(20, 0, 0, 0.95); /* Fond noir/rouge très sombre */
+    border: 3px solid #ff003c;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #ff003c; /* Lueur néon rouge */
+    
+    /* Animation d'apparition */
+    animation: apparaitreGameOver 0.5s ease-out forwards;
+}
+
+/* Le titre "Game Over" qui clignote légèrement */
+#game_over_title {
+    color: #ff003c;
+    font-family: 'Courier New', Courier, monospace; /* Style rétro */
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff003c;
+    animation: clignotement 1.5s infinite alternate;
+}
+
+/* Le bouton Rejouer version Arcade */
+#restart {
+    background-color: #ff003c;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff003c;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#restart:hover {
+    transform: scale(1.1); /* Grossit légèrement au survol */
+    box-shadow: 0 0 20px #ff003c, 0 0 30px #ff003c;
+}
+
+/* ---- KEYFRAMES (Les moteurs des animations) ---- */
+@keyframes apparaitreGameOver {
+    0% {
+        opacity: 0;
+        transform: scale(0.7); /* Commence petit */
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1); /* Taille normale */
+    }
+}
+
+@keyframes clignotement {
+    0% { opacity: 1; }
+    100% { opacity: 0.6; text-shadow: 0 0 5px #ff003c; }
+}
+
+body {
+    background-color: #121214; /* Un gris très sombre, presque noir */
+    color: #ffffff;            /* Le texte par défaut devient blanc */
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#divscore {
+    text-align: center;
+    margin-top: 25px;
+}
+
+#score {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #00ff66; /* Vert fluo */
+    background: rgba(0, 255, 102, 0.1); /* Un léger fond vert transparent */
+    border: 1px solid rgba(0, 255, 102, 0.3);
+    padding: 8px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+    
+    /* Animation de rebond */
+    animation: popScore 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#message_jeu {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffcc00; /* Jaune Or */
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+    min-height: 1.5rem; /* Évite que la page saute quand le message apparaît/disparaît */
+    margin-bottom: 10px;
+}
